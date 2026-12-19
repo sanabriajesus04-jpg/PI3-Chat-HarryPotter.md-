@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat con personajes de Harry Potter</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="header__title">Chat Hogwarts</h1>
+    <nav class="nav">
+      <a href="/home" class="nav__link" data-link>Home</a>
+      <a href="/chat" class="nav__link" data-link>Chat</a>
+      <a href="/about" class="nav__link" data-link>About</a>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- Vista Home -->
+    <section id="view-home" class="view">
+      <p class="view__text">Elige un personaje y conversa con él.</p>
+      <div id="character-list" class="characters"></div>
+    </section>
+
+    <!-- Vista Chat -->
+    <section id="view-chat" class="view" hidden>
+      <h2 id="chat-title" class="view__title"></h2>
+      <div id="messages" class="chat__messages"></div>
+      <form id="chat-form" class="chat__form">
+        <input
+          id="chat-input"
+          class="chat__input"
+          type="text"
+          placeholder="Escribe un mensaje..."
+          autocomplete="off"
+          required
+        />
+        <button class="chat__button" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <!-- Vista About -->
+    <section id="view-about" class="view" hidden>
+      <h2 class="view__title">Acerca del proyecto</h2>
+      <p class="view__text">Proyecto Integrador 3: SPA con IA.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Proyecto Integrador 3</p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+
+</body>
+</html>

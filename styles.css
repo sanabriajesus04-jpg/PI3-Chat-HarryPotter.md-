@@ -1,0 +1,228 @@
+/* ==========================================================
+   1. RESET Y VARIABLES
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #f4f1ea;
+  --color-surface: #ffffff;
+  --color-primary: #740001;
+  --color-on-primary: #ffffff;
+  --color-text: #222222;
+  --color-bubble-character: #e8e2d4;
+  --color-bubble-error: #f5d0d0;
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  --radius: 0.75rem;
+}
+
+/* ==========================================================
+   2. BASE (diseño mobile)
+   ========================================================== */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-family: system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ==========================================================
+   3. HEADER Y NAVEGACIÓN
+   ========================================================== */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav__link {
+  padding: var(--space-sm) 0;
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+
+/* ==========================================================
+   4. CONTENIDO PRINCIPAL Y VISTAS
+   ========================================================== */
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  padding: var(--space-md);
+}
+
+.view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-sm);
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* ==========================================================
+   4.1 TARJETAS DE PERSONAJES (Home)
+   ========================================================== */
+.characters {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+.character-card__name {
+  color: var(--color-primary);
+}
+
+.character-card__button {
+  align-self: flex-start;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 1rem;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* ==========================================================
+   5. CHAT
+   ========================================================== */
+.chat__messages {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-sm);
+  max-height: 60dvh;
+  padding: var(--space-md);
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+.message {
+  max-width: 85%;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+}
+
+.message--user {
+  align-self: flex-end;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.message--character {
+  align-self: flex-start;
+  background-color: var(--color-bubble-character);
+}
+
+.message--error {
+  align-self: center;
+  background-color: var(--color-bubble-error);
+}
+
+.chat__form {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.chat__input {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.chat__button {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 1rem;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.chat__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   6. FOOTER
+   ========================================================== */
+.footer {
+  padding: var(--space-md);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* ==========================================================
+   7. TABLET (768px o más)
+   ========================================================== */
+@media (min-width: 768px) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .main {
+    padding: var(--space-lg);
+  }
+
+  .message {
+    max-width: 70%;
+  }
+
+  .characters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================
+   8. DESKTOP (1024px o más)
+   ========================================================== */
+@media (min-width: 1024px) {
+  .main {
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+
+  .characters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
