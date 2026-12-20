@@ -2,7 +2,7 @@
 // home.js - Tarjetas de personajes en la vista Home
 // ==========================================================
 
-import { characters } from './characters.js';
+import { characters } from '../api/characters.js';
 
 const characterList = document.getElementById('character-list');
 
