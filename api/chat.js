@@ -2,7 +2,7 @@
 // Serverless Function (respuesta de prueba)
 // ==========================================================
 
-import { characterPrompts } from './characters.js';
+import { characterPrompts } from './prompts.js';
 
 export default function handler(req, res) {
   // Solo aceptamos POST

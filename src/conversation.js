@@ -1,5 +1,5 @@
 // ==========================================================
-// chat.js - Estado y mensajes del chat (en memoria)
+// conversation.js - Estado y mensajes del chat (en memoria)
 // ==========================================================
 
 const API_URL = '/api/chat';

@@ -3,7 +3,7 @@
 // ==========================================================
 
 import { renderCharacterCards } from './home.js';
-import { startChat, renderChat, initChat } from './chat.js';
+import { startChat, renderChat, initChat } from './conversation.js';
 
 // 1. Tabla de rutas: URL -> id de la vista en index.html
 const routes = {
