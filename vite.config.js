@@ -2,7 +2,7 @@
 // vite.config.js - Plugin solo para desarrollo
 // ==========================================================
 
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
 // Cuando el navegador pide /api/chat, ejecuta api/chat.js
 // imitando lo que hace Vercel en producción.
@@ -47,6 +47,7 @@ function localApi() {
   };
 }
 
-export default defineConfig({
-  plugins: [localApi()],
+export default defineConfig(({ mode }) => {
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
+  return { plugins: [localApi()] };
 });

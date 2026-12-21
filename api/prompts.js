@@ -2,7 +2,7 @@
 //  System prompts (solo en el servidor)
 // ==========================================================
 
-// la clave es el id del personaje (el mismo de src/characters.js)
+// la clave es el id del personaje (el mismo de api/characters.js)
 
 const COMMON_RULES = `
 Reglas obligatorias:
