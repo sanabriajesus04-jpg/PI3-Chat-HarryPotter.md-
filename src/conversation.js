@@ -50,6 +50,7 @@ async function requestReply(text) {
     body: JSON.stringify({
       message: text,
       character: selectedCharacter.id,
+      history: messages.slice(0, -1).filter((m) => m.role !== 'error'),
     }),
   });
 

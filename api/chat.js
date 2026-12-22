@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Método no permitido' });
   }
 
-  const { message, character } = req.body ?? {};
+    const { message, character, history = [] } = req.body ?? {};
 
   // Validamos lo que llega del navegador
   if (typeof message !== 'string' || !message.trim()) {
@@ -43,7 +43,13 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: 'user', parts: [{ text: message }] }],
+           contents: [
+            ...history.map((m) => ({
+              role: m.role === 'user' ? 'user' : 'model',
+              parts: [{ text: m.text }],
+            })),
+            { role: 'user', parts: [{ text: message }] },
+          ],
         }),
       }
     );
