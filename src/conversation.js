@@ -50,7 +50,7 @@ async function requestReply(text) {
     body: JSON.stringify({
       message: text,
       character: selectedCharacter.id,
-      history: messages.slice(0, -1).filter((m) => m.role !== 'error'),
+      history: messages.filter((m) => m.role === 'user' || m.role === 'character').slice(0, -1),
     }),
   });
 
@@ -86,9 +86,11 @@ async function handleSubmit(event) {
   // esperamos, la lista será otra y la respuesta tardía se descarta.
   const conversation = messages;
   setSending(true);
+    addMessage('typing', 'Escribiendo...');
 
   try {
     const reply = await requestReply(text);
+    conversation.pop();
     if (conversation === messages) {
       addMessage('character', reply);
     }

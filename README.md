@@ -25,7 +25,7 @@ https://pi-3-chat-harry-potter-md.vercel.app
 | Variable | Obligatoria | Para qué sirve |
 |---|---|---|
 | `GEMINI_API_KEY` | Sí | Clave de la API de Gemini |
-| `GEMINI_MODEL` | No | Modelo a usar. Por defecto es `gemini-2.5-flash` |
+| `GEMINI_MODEL` | No | Modelo a usar. Por defecto es `gemini-3.5-flash-lite` |
 
 - En local van en un archivo `.env`, que no se sube a GitHub porque está en `.gitignore`.
 - En Vercel se configuran en **Settings**, luego **Environment Variables**.

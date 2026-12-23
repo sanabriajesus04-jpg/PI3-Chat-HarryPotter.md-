@@ -5,7 +5,7 @@
 import { characterPrompts } from './prompts.js';
 
 // Puedes cambiar el modelo con la variable GEMINI_MODEL (en .env y en Vercel)
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 export default async function handler(req, res) {
   // Solo aceptamos POST

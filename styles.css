@@ -151,6 +151,13 @@ body {
   background-color: var(--color-bubble-error);
 }
 
+
+.message--typing {
+  align-self: flex-start;
+  font-style: italic;
+  opacity: 0.7;
+}
+
 .chat__form {
   display: flex;
   gap: var(--space-sm);
