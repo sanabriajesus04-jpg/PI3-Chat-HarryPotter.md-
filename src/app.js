@@ -45,6 +45,7 @@ function renderRoute() {
   }
 
   showView(path);
+    document.body.classList.toggle('is-home', path === '/home');
 
   
   if (path !== '/chat') {
