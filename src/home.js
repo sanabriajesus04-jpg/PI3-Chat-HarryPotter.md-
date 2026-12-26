@@ -12,6 +12,7 @@ function createCharacterCard(character, onSelect) {
   card.className = 'character-card';
 
   card.innerHTML = `
+    <img class="character-card__image" src="${character.image}" alt="${character.name}">
     <h3 class="character-card__name">${character.name}</h3>
     <p class="character-card__description">${character.description}</p>
     <button class="character-card__button" type="button">Chatear</button>

@@ -99,6 +99,15 @@ body {
   border-radius: var(--radius);
 }
 
+
+.character-card__image {
+  width: 100%;
+  aspect-ratio: 2 / 2;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius);
+}
+
 .character-card__name {
   color: var(--color-primary);
 }
