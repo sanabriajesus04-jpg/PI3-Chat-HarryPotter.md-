@@ -86,7 +86,7 @@ async function handleSubmit(event) {
   // esperamos, la lista será otra y la respuesta tardía se descarta.
   const conversation = messages;
   setSending(true);
-    addMessage('typing', 'Escribiendo...');
+      addMessage('typing', '✨ Invocando respuesta...');
 
   try {
     const reply = await requestReply(text);
@@ -116,6 +116,7 @@ export function renderChat() {
   }
 
   document.getElementById('chat-title').textContent = selectedCharacter.name;
+   document.body.dataset.theme = selectedCharacter.theme;
   renderMessages();
   return true;
 }

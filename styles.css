@@ -197,6 +197,54 @@ body {
 }
 
 /* ==========================================================
+   5.1 TEMAS DE LA PÁGINA EN EL CHAT
+   ========================================================== */
+body[data-theme='gryffindor'] {
+  --color-primary: #740001;
+  --color-bg: #a3211f;
+  --color-bubble-character: #f3d57a;
+  --color-accent: #ffd966;
+}
+
+body[data-theme='slytherin'] {
+  --color-primary: #1a472a;
+  --color-bg: #2a623d;
+  --color-bubble-character: #d9dde0;
+  --color-accent: #e0e0e0;
+}
+
+body[data-theme='office'] {
+  --color-primary: #4a2c17;
+  --color-bg: #2b1d12;
+  --color-bubble-character: #f0e2c0;
+  --color-accent: #ffe3a3;
+
+  background-image: url('/images/oficina.jpg');
+    background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+body[data-theme='office'] .chat__messages {
+  background-color: rgb(255 255 255 / 0.4);
+}
+
+body[data-theme] .header {
+  border-bottom: 4px solid var(--color-accent);
+}
+
+body[data-theme] .view__title,
+body[data-theme] .footer {
+  align-self: center;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+  border-radius: var(--radius);
+}
+
+/* ==========================================================
    6. FOOTER
    ========================================================== */
 .footer {
@@ -240,5 +288,77 @@ body {
 
   .characters {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================
+   9. TOQUES MÁGICOS
+   ========================================================== */
+
+/* 9.1 Letra mágica en los títulos */
+.header__title,
+.view__title,
+.character-card__name {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+
+/* 9.2 Tarjetas que se elevan y brillan */
+.character-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.character-card:hover,
+.character-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 2px #d3a625, 0 8px 24px rgb(211 166 37 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-card {
+    transition: none;
+  }
+
+  .character-card:hover,
+  .character-card:focus-within {
+    transform: none;
+  }
+}
+
+
+/* 9.3 Aparición suave de las vistas y los mensajes */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .view {
+    animation: aparecer 0.5s ease;
+  }
+
+  .message:last-child {
+    animation: aparecer 0.35s ease;
+  }
+}
+
+/* 9.4 Brillo que late mientras el personaje responde */
+@keyframes latido {
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px #d3a625;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .message.message--typing:last-child {
+    animation: latido 1.2s ease-in-out infinite;
   }
 }

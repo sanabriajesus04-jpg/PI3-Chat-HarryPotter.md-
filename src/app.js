@@ -45,6 +45,11 @@ function renderRoute() {
   }
 
   showView(path);
+
+  
+  if (path !== '/chat') {
+    delete document.body.dataset.theme;
+  }
 }
 
 // 5. Cambia la URL sin recargar y muestra la nueva vista
